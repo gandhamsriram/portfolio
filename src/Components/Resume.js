@@ -6,7 +6,7 @@ import pdf from "../Resume.pdf";
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
 import 'react-pdf/dist/esm/Page/TextLayer.css';
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
+pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
 
 const Resume = () => {
   const location = useLocation();
@@ -25,12 +25,18 @@ const Resume = () => {
     }
   }, [location]);
 
-  const handleResize = () => {
-    setwid(window.innerWidth);
-  }
+  useEffect(() => {
+    const handleResize = () => {
+      setwid(window.innerWidth);
+    };
 
-  window.addEventListener("load", handleResize);
-  window.addEventListener("resize", handleResize);
+    window.addEventListener("load", handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("load", handleResize);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   const certifications = [
     {

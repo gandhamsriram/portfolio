@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "create-react-app",
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "rewrites": [
+    {
+      "source": "/((?!static/|images/|certificates/|robots\\.txt|sitemap\\.xml|favicon\\.ico|asset-manifest\\.json).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

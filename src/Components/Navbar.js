@@ -19,14 +19,19 @@ const Nav = () => {
         setTheme(theme === 'light' ? 'dark' : 'light');
     };
 
-    function scrollHandler() {
-        if (window.scrollY >= 20) {
-            setnavbarblur(true);
-        } 
-        else {
-            setnavbarblur(false);
-        }
-    }
+    useEffect(() => {
+        const scrollHandler = () => {
+            if (window.scrollY >= 20) {
+                setnavbarblur(true);
+            } else {
+                setnavbarblur(false);
+            }
+        };
+
+        window.addEventListener("scroll", scrollHandler, { passive: true });
+        scrollHandler();
+        return () => window.removeEventListener("scroll", scrollHandler);
+    }, []);
 
     var showMenu= ()=>{
         var bar=document.getElementsByClassName("bar");
@@ -55,15 +60,13 @@ const Nav = () => {
             footer.scrollIntoView({ behavior: 'smooth' });
         }
     };
-    
-    window.addEventListener("scroll", scrollHandler);
 
   return (
     <nav className={navbarblur? 'Navbar blur':'Navbar'}> 
  
         <h1 title='Reload' onClick={()=>window.location.reload(true)} className='Logo'>GSR</h1>
 
-        <div className='Hamburger' onClick={showMenu}>
+        <div className='Hamburger' onClick={showMenu} aria-label='Toggle navigation menu' role='button' tabIndex={0}>
             <span className='bar'></span>
             <span className='bar'></span>
             <span className='bar'></span>
@@ -77,7 +80,12 @@ const Nav = () => {
             <li onClick={hideMenu}><Link to="/Resume"><CgFileDocument/> Resume</Link></li>
             <li onClick={handleContactClick}><a href="#footer"><AiOutlineMail/> Contact</a></li>
             <li>
-                <button onClick={toggleTheme} style={{background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '18px', display: 'flex', alignItems: 'center', padding: '8px', transition: 'var(--transition-smooth)'}} className="theme-toggle-btn">
+                <button
+                    onClick={toggleTheme}
+                    aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                    style={{background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '18px', display: 'flex', alignItems: 'center', padding: '8px', transition: 'var(--transition-smooth)'}}
+                    className="theme-toggle-btn"
+                >
                     {theme === 'light' ? <BsMoon /> : <BsSun />}
                 </button>
             </li>
