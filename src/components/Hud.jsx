@@ -11,6 +11,7 @@ export default function Hud({ quiet }) {
   const depth = useRef(null);
   const splitLeft = useRef(null);
   const splitRight = useRef(null);
+  const knowMe = useRef(null);
   const shown = useRef('');
   const calm = useRef(quiet);
   calm.current = quiet;
@@ -42,6 +43,14 @@ export default function Hud({ quiet }) {
         }
         if (splitLeft.current) splitLeft.current.style.opacity = splitOpacity.toFixed(3);
         if (splitRight.current) splitRight.current.style.opacity = splitOpacity.toFixed(3);
+        // "↓ Scroll Down to Know Me" caption: appears on Home after initial hint clears, fades out symmetrically before About
+        let knowOpacity = 0;
+        if (!calm.current && f.v > 0.9 && f.u <= 0.02 && f.t < 0.21) {
+          const afterHint = Math.max(0, Math.min(1, (f.g - 0.08) / 0.06));
+          const beforeAbout = 1 - Math.max(0, Math.min(1, (f.S - 0.25) / 0.06));
+          knowOpacity = afterHint * beforeAbout;
+        }
+        if (knowMe.current) knowMe.current.style.opacity = knowOpacity.toFixed(3);
         hint.current.style.opacity = f.hint;
         depth.current.style.opacity = f.depth > 0 && !calm.current ? 1 : 0;
         depth.current.textContent = `${f.depth} m`;
@@ -69,6 +78,9 @@ export default function Hud({ quiet }) {
       </span>
       <p ref={hint} className="hud-hint" style={{ opacity: state === 'failed' ? 1 : 0 }}>
         Scroll to gear up and dive
+      </p>
+      <p ref={knowMe} className="hud-scroll-know" style={{ opacity: 0 }}>
+        <span className="hud-scroll-arrow" aria-hidden="true">↓</span> Scroll Down to Know Me
       </p>
       <div ref={cap} className="hud-cap" style={{ opacity: 0 }}>
         <strong />

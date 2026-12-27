@@ -330,3 +330,48 @@
     right: 16px;
   }
 }
+
+/* Elegant Home screen bottom-center caption: "↓ Scroll Down to Know Me" */
+@keyframes knowArrowFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+.hud-scroll-know {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(18px, 3.2vh, 30px);
+  transform: translateX(-50%);
+  z-index: 8;
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-family: 'Jost', sans-serif;
+  font-size: clamp(0.84rem, 1.3vw, 0.96rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow:
+    0 2px 14px rgba(3, 26, 56, 0.65),
+    0 0 18px rgba(111, 227, 234, 0.55);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.hud-scroll-arrow {
+  display: inline-block;
+  margin-right: 4px;
+  color: var(--aqua);
+  animation: knowArrowFloat 2s ease-in-out infinite;
+}
+@media (max-width: 600px) {
+  .hud-scroll-know {
+    font-size: 0.82rem;
+    bottom: 16px;
+    padding: 5px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-scroll-arrow {
+    animation: none;
+  }
+}
