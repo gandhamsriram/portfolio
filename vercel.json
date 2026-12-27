@@ -5,7 +5,7 @@
   "outputDirectory": "build",
   "rewrites": [
     {
-      "source": "/((?!static/|images/|certificates/|robots\\.txt|sitemap\\.xml|favicon\\.ico|asset-manifest\\.json).*)",
+      "source": "/((?!ocean/|static/|files/|images/|certificates/|robots\\.txt|sitemap\\.xml|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]

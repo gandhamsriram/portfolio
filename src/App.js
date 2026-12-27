@@ -1,51 +1,40 @@
-import { Link, Route, Routes } from "react-router-dom";
-import Nav from './Components/Navbar';
-import Footer from "./Components/Footer";
-import Home from "./Components/Home";
-import About from "./Components/About";
-import Resume from "./Components/Resume";
-import Project from "./Components/Projects";
-import MoveToTop from "./Components/MoveToTop";
+import React from 'react';
+import { BrowserRouter, MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import OceanProvider from './ocean/OceanProvider';
+import { DiveNavProvider } from './components/DiveNav';
+import NavBar from './components/NavBar';
+import Home from './pages/Home';
+import ProjectPage from './pages/ProjectPage';
+import ActivityPage from './pages/ActivityPage';
+import NotFound from './pages/NotFound';
 
-function NotFound() {
+/* REACT_APP_PREVIEW=1 builds a version that works from any folder or embed, without real URLs. */
+const Router = process.env.REACT_APP_PREVIEW ? MemoryRouter : BrowserRouter;
+
+function Shell() {
+  const { pathname, hash } = useLocation();
   return (
-    <div className="HomePage" style={{ justifyContent: "center", textAlign: "center", minHeight: "60vh" }}>
-      <div className="HomeText">
-        <h1>404</h1>
-        <p style={{ marginBottom: "24px" }}>The page you are looking for does not exist.</p>
-        <div className="hero-ctas" style={{ justifyContent: "center" }}>
-          <Link to="/" className="btn-primary">
-            Back to Home
-          </Link>
-        </div>
-      </div>
-    </div>
+    <OceanProvider playIntro={pathname === '/' && !hash}>
+      <DiveNavProvider>
+        <NavBar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects/:slug" element={<ProjectPage />} />
+          <Route path="/activities/:slug" element={<ActivityPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </DiveNavProvider>
+    </OceanProvider>
   );
 }
 
-function App() {
+export default function App() {
   return (
-    <div>
-      <div className="bg-blobs">
-        <div className="blob blob-1"></div>
-        <div className="blob blob-2"></div>
-        <div className="blob blob-3"></div>
-      </div>
-
-      <Nav />
-      <MoveToTop />
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/About" element={<About />} />
-        <Route path="/Project" element={<Project />} />
-        <Route path="/Resume" element={<Resume />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <Shell />
+      </Router>
+    </MotionConfig>
   );
 }
-
-export default App;
