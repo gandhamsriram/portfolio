@@ -39,6 +39,38 @@ const empty = {
 const projects = [
   {
     ...empty,
+    slug: 'ipl-auction-arena',
+    title: 'IPL Auction Arena',
+    tagline: 'Private Multiplayer IPL Auction Simulator',
+    screenshot: 'images/projects/ipl-auction-arena.webp',
+    paper: '#050c1a',
+    about:
+      'A private multiplayer IPL auction simulator where friends can create auction rooms, select franchises and participate in live player bidding to build their squads.',
+    highlights: [
+      'Private Multiplayer Auction Rooms',
+      'Real-Time Bidding & Squad Management',
+      'Custom Auction Settings for 4–10 Teams',
+      'Unique Franchise Selection',
+      'Host-Controlled Auction Management',
+      'Built with React & Supabase',
+    ],
+    stack: [
+      'React',
+      'JavaScript',
+      'CSS',
+      'Tailwind CSS',
+      'Vite',
+      'Node.js',
+      'Express.js',
+      'Supabase',
+      'PostgreSQL',
+    ],
+    demo: 'https://gsr-iplauctionarena.vercel.app/',
+    github: 'https://github.com/gandhamsriram/gsr-iplauctionarena-showcase',
+    depth: 0.36,
+  },
+  {
+    ...empty,
     slug: 'echovault',
     title: 'EchoVault',
     tagline: 'AI-Powered Personal Knowledge Management Platform',
